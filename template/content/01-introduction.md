@@ -7,5 +7,4 @@ This template provides a clean Quarto book structure with:
 - Auto-formatting and linting
 - Reproducible builds via Pixi
 
-We also show simple cross-references, like Figure @fig-sample.
-
+We also show simple cross-references, like Table @tbl-sample.

@@ -1,7 +1,10 @@
 [project]
-name = "{{ project_slug }}"
+name = "document-writing-template"
 version = "0.1.0"
-description = "{{ project_name }}"
+description = "Copier-based Quarto document template (repo management env)"
+
+channels = ["conda-forge"]
+platforms = ["osx-arm64", "linux-64", "win-64"]
 
 [environments]
 default = { features = ["dev"], solve-group = "default" }
@@ -9,8 +12,6 @@ default = { features = ["dev"], solve-group = "default" }
 [feature.dev.dependencies]
 python = ">=3.13"
 quarto = "*"
-
-[feature.dev.pypi-dependencies]
 pre-commit = "*"
 ruff = "*"
 pytest = "*"
@@ -19,15 +20,10 @@ mdformat = "*"
 mdformat-gfm = "*"
 mdformat-frontmatter = "*"
 copier = "*"
-openai = "*"
-anthropic = "*"
-ollama = "*"
-httpx = "*"
 
 [tasks]
-format = "bash -lc 'python scripts/autoformat-markdown.py; files=\"$(git ls-files \"*.md\" 2>/dev/null || find . -type f -name \"*.md\")\"; if [ -n \"$files\" ]; then mdformat --wrap 0 $files; fi; ruff format'"
-check = "bash -lc 'python scripts/autoformat-markdown.py --check; files=\"$(git ls-files \"*.md\" 2>/dev/null || find . -type f -name \"*.md\")\"; if [ -n \"$files\" ]; then mdformat --wrap 0 --check $files; fi; ruff check'"
+format = "python scripts/repo_tasks.py format"
+check = "python scripts/repo_tasks.py check"
 hooks = "pre-commit run --all-files --show-diff-on-failure"
-test = "pytest -q"
-build = "quarto render --output-dir _site"
-serve = "quarto preview"
+agent-test = "pytest -q"
+test = "echo 'Running tests with pytest...'; pytest -v --tb=short || (echo '❌ Tests failed. See output above.'; exit 1)"

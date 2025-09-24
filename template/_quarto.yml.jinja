@@ -2,6 +2,9 @@ project:
   type: book
   output-dir: _site
 
+bibliography: references.bib
+csl: https://www.zotero.org/styles/chicago-author-date
+
 book:
   title: "{{ project_name }}"
   author: "{{ author_name }}"
@@ -19,9 +22,6 @@ book:
     - content/appendices/data-sources.md
     - content/appendices/statistical-methods.md
 {% endif %}
-  bibliography: references.bib
-  csl: https://www.zotero.org/styles/chicago-author-date
-
 format:
   html:
     theme: cosmo
@@ -34,4 +34,3 @@ format:
 {% endif %}
 
 filters: []
-

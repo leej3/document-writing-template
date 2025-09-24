@@ -7,4 +7,3 @@ Use these rules when proposing changes:
 - Keep CI order: hooks -> tests -> build.
 - Avoid creating tasks named like existing binaries (e.g., pre-commit).
 - Keep guidance and diffs concise.
-

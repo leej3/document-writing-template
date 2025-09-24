@@ -182,9 +182,7 @@ class MarkdownFormatter:
                     i = 1
                     while i < len(parts) - 1:
                         if re.match(r"\d+[.)]\s+", parts[i]):
-                            item_text = parts[i] + (
-                                parts[i + 1] if i + 1 < len(parts) else ""
-                            )
+                            item_text = parts[i] + (parts[i + 1] if i + 1 < len(parts) else "")
                             fixed_lines.append(item_text.strip())
                             i += 2
                         else:
@@ -201,11 +199,6 @@ class MarkdownFormatter:
         fixed_lines = []
 
         for line in lines:
-            # Skip protected content placeholders
-            if "__PROTECTED_" in line:
-                fixed_lines.append(line)
-                continue
-
             # Fix patterns like "text@cite" -> "text @cite"
             line = re.sub(r"([a-zA-Z])(@[a-zA-Z])", r"\1 \2", line)
 
@@ -214,6 +207,20 @@ class MarkdownFormatter:
 
             # Fix patterns like "]text" -> "] text"
             line = re.sub(r"(\])([a-zA-Z])", r"\1 \2", line)
+
+            # Also handle our protected citation placeholders getting glued to words
+            # e.g., "word__PROTECTED_0_CITATION_BRACKET__" or
+            # "__PROTECTED_0_CITATION_BRACKET__word"
+            line = re.sub(
+                r"([A-Za-z])(__(?:PROTECTED)_\d+_(?:CITATION_BRACKET|CITATION_BARE)__)",
+                r"\1 \2",
+                line,
+            )
+            line = re.sub(
+                r"(__(?:PROTECTED)_\d+_(?:CITATION_BRACKET|CITATION_BARE)__)([A-Za-z])",
+                r"\1 \2",
+                line,
+            )
 
             fixed_lines.append(line)
 
@@ -256,9 +263,7 @@ class MarkdownFormatter:
         """Check if a line is a list item."""
         stripped = line.strip()
         return (
-            stripped.startswith(("-", "*", "+"))
-            and len(stripped) > 2
-            and stripped[1] == " "
+            stripped.startswith(("-", "*", "+")) and len(stripped) > 2 and stripped[1] == " "
         ) or bool(re.match(r"^\d+[.)]\s+", stripped))
 
     def _apply_one_sentence_per_line(self, content: str) -> str:
@@ -395,16 +400,10 @@ def main():
     parser = argparse.ArgumentParser(
         description="Format markdown files with one sentence per line and fix common issues."
     )
+    parser.add_argument("files", nargs="*", help="Files to format (defaults to all .md files)")
+    parser.add_argument("--install-hook", action="store_true", help="Install as pre-commit hook")
     parser.add_argument(
-        "files", nargs="*", help="Files to format (defaults to all .md files)"
-    )
-    parser.add_argument(
-        "--install-hook", action="store_true", help="Install as pre-commit hook"
-    )
-    parser.add_argument(
-        "--check",
-        action="store_true",
-        help="Check if files need formatting without modifying",
+        "--check", action="store_true", help="Check if files need formatting without modifying"
     )
 
     args = parser.parse_args()

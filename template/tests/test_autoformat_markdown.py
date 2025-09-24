@@ -1,6 +1,5 @@
-import pathlib
-
 import importlib.util
+import pathlib
 
 
 def load_formatter():
@@ -26,4 +25,3 @@ def test_citation_spacing_fixed():
     text = "Text[@doe2020]andmore"
     out = fmt.format_content(text)
     assert "Text [@doe2020] andmore" in out
-

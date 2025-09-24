@@ -1,8 +1,10 @@
 _answers_file: .copier-answers.yml
+templates_suffix: ".jinja"
+_subdirectory: template
 _message_after_copy: |
-  Project {{ project_name }} created!
+  Project [[ project_name ]] created!
   Next steps:
-    cd {{ _dest_path }}
+    cd [[ project_slug ]]
     pixi install
     pixi run hooks
     pixi run build
@@ -15,12 +17,12 @@ project_name:
 project_slug:
   type: str
   help: Directory-friendly slug (kebab-case)
-  default: "{{ project_name|lower|replace(' ', '-') }}"
+  default: "[[ project_name|lower|replace(' ', '-') ]]"
 
 author_name:
   type: str
   help: Author name
-  default: "{{ git_user_name or 'Your Name' }}"
+  default: "[[ git_user_name or 'Your Name' ]]"
 
 license:
   type: str
@@ -39,7 +41,7 @@ include_examples:
 
 formats:
   type: str
-  help: Output formats (comma-separated: html,pdf,docx)
+  help: "Output formats (comma-separated: html,pdf,docx)"
   default: "html,pdf,docx"
 
 enable_docker:

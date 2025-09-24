@@ -21,14 +21,5 @@ repos:
         additional_dependencies:
           - mdformat-gfm
           - mdformat-frontmatter
-        args: ["--wrap", "0"]
+        args: ["--wrap", "no"]
         files: "\\.(md)$"
-
-  - repo: local
-    hooks:
-      - id: autoformat-markdown
-        name: autoformat-markdown
-        entry: python scripts/autoformat-markdown.py
-        language: system
-        files: "\\.(md|qmd)$"
-

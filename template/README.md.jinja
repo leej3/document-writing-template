@@ -1,0 +1,73 @@
+# {{ project_name or 'Document Project' }}
+
+Fast-start Quarto document template with sensible defaults, CI, Docker, Pixi env, formatting and tests.
+
+## Quick Start
+
+- Install Pixi: https://pixi.sh
+- Install uv (recommended for running Copier without installing it):
+  - macOS (Homebrew): `brew install uv`
+  - Script: `curl -LsSf https://astral.sh/uv/install.sh | sh`
+
+Instantiate with uvx (recommended):
+
+```
+uvx copier copy --trust --defaults \
+  -d project_name="{{ project_name or 'My Document' }}" \
+  -d project_slug="my-doc" \
+  -d author_name="{{ author_name or 'Your Name' }}" \
+  -d include_examples=true \
+  -d formats="html,pdf,docx" \
+  -d enable_docker=true \
+  -d enable_ci=true \
+  -d year="{{ year or '2025' }}" \
+  gh:{{ repo_url | default('your-org/document-writing-template', true) }} ./my-doc
+```
+
+If your template uses Jinja extensions (e.g., `jinja2-time`), add them to the tool env:
+
+```
+uvx --with jinja2-time copier copy --trust --defaults gh:{{ repo_url | default('your-org/document-writing-template', true) }} ./my-doc
+```
+
+Create a new project from this template:
+
+```
+copier copy gh:{{ repo_url | default('your-org/document-writing-template', true) }} ./my-doc
+cd ./my-doc
+pixi install
+pixi run hooks  # installs and runs pre-commit on all files
+pixi run build  # renders the book
+```
+
+## What You Get
+
+- Quarto book with chapter + appendices structure and Chicago Author-Date citations.
+- Auto-formatting and linting for markdown/qmd and Python.
+- Pre-commit hooks that gate CI before tests/build.
+- Pixi-managed environment for consistent, reproducible runs.
+- Dockerfile using Pixi to run anywhere.
+- Tests: formatter behavior and Quarto render smoke test.
+- Optional AI helpers for OpenAI/Anthropic/Ollama/OpenRouter workflows (install their libs via conda-forge if needed).
+
+## Common Tasks (Pixi)
+
+- `pixi run format` – one-pass formatting (autoformat markdown, mdformat, ruff format).
+- `pixi run hooks` – run all pre-commit hooks (used by CI).
+- `pixi run check` – verify formatting/lint without modifying files.
+- `pixi run test` – run tests quietly.
+- `pixi run build` – render the Quarto book to `_site/`.
+- `pixi run serve` – live preview (Quarto).
+
+## Citations & CSL
+
+Citations (e.g., [@doe2020], [@smith2019]) are resolved via the `references.bib` file and Chicago Author-Date CSL.
+
+## Docs to Quarto
+
+For Google Docs syncing, see the separate `docs2quarto` Quarto extension in this workspace.
+This template does not bundle it; integrate as needed.
+
+## AI Helpers
+
+See `scripts/AI_HELPERS.md` for provider notes.

@@ -1,18 +1,10 @@
 #!/usr/bin/env python3
 """
-Minimal AI generation helper supporting providers:
+Minimal AI generation helper. Dependencies are optional; install via conda-forge if needed.
 - openai (OPENAI_API_KEY)
 - anthropic (ANTHROPIC_API_KEY)
-- ollama (local service)
+- ollama (local)
 - openrouter (OPENROUTER_API_KEY; uses OpenAI client with custom base_url)
-
-Usage:
-  pixi run python scripts/ai_generate.py --prompt PROMPT --out content/ai-draft.md \
-      --provider openai --model gpt-4o-mini
-
-Environment variables:
-  OPENAI_API_KEY, ANTHROPIC_API_KEY, OPENROUTER_API_KEY
-  OLLAMA_HOST (optional; default http://localhost:11434)
 """
 
 import argparse
@@ -21,20 +13,22 @@ from pathlib import Path
 
 
 def gen_openai(model: str, prompt: str, base_url: str | None = None) -> str:
-    from openai import OpenAI
-
+    try:
+        from openai import OpenAI
+    except Exception as e:
+        raise SystemExit("openai package not available; install from conda-forge") from e
     client = OpenAI(base_url=base_url) if base_url else OpenAI()
     resp = client.chat.completions.create(
-        model=model,
-        messages=[{"role": "user", "content": prompt}],
-        temperature=0.2,
+        model=model, messages=[{"role": "user", "content": prompt}], temperature=0.2
     )
     return resp.choices[0].message.content or ""
 
 
 def gen_anthropic(model: str, prompt: str) -> str:
-    import anthropic
-
+    try:
+        import anthropic
+    except Exception as e:
+        raise SystemExit("anthropic package not available; install from conda-forge") from e
     client = anthropic.Anthropic()
     msg = client.messages.create(
         model=model,
@@ -42,13 +36,14 @@ def gen_anthropic(model: str, prompt: str) -> str:
         messages=[{"role": "user", "content": prompt}],
         temperature=0.2,
     )
-    # Concatenate text parts
-    return "".join(block.text for block in msg.content if hasattr(block, "text"))
+    return "".join(getattr(block, "text", "") for block in msg.content)
 
 
 def gen_ollama(model: str, prompt: str) -> str:
-    import ollama
-
+    try:
+        import ollama
+    except Exception as e:
+        raise SystemExit("ollama package not available; install from conda-forge") from e
     host = os.environ.get("OLLAMA_HOST")
     if host:
         ollama.client(host=host)
@@ -60,19 +55,21 @@ def main() -> int:
     p = argparse.ArgumentParser(description="Generate text with AI providers")
     p.add_argument("--prompt", required=True, help="Prompt text or a file path")
     p.add_argument("--out", required=True, help="Output file path")
-    p.add_argument("--provider", choices=["openai", "anthropic", "ollama", "openrouter"], default="openai")
+    p.add_argument(
+        "--provider", choices=["openai", "anthropic", "ollama", "openrouter"], default="openai"
+    )
     p.add_argument("--model", default="gpt-4o-mini")
     args = p.parse_args()
 
     prompt_text = args.prompt
-    if Path(args.prompt).exists():
-        prompt_text = Path(args.prompt).read_text(encoding="utf-8")
+    path = Path(args.prompt)
+    if path.exists():
+        prompt_text = path.read_text(encoding="utf-8")
 
     if args.provider == "openai":
         out = gen_openai(args.model, prompt_text)
     elif args.provider == "openrouter":
-        base_url = "https://openrouter.ai/api/v1"
-        out = gen_openai(args.model, prompt_text, base_url=base_url)
+        out = gen_openai(args.model, prompt_text, base_url="https://openrouter.ai/api/v1")
     elif args.provider == "anthropic":
         out = gen_anthropic(args.model, prompt_text)
     else:
@@ -85,4 +82,3 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
-

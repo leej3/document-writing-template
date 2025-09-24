@@ -1,6 +1,18 @@
 [tool.ruff]
 line-length = 100
 target-version = "py313"
+exclude = [
+  ".pixi",
+  ".venv",
+  "venv",
+  "_site",
+  ".quarto",
+  "output",
+  "node_modules",
+  "template/.pixi",
+]
+
+[tool.ruff.lint]
 select = ["E", "F", "I", "UP"]
 
 [tool.ruff.format]
@@ -13,6 +25,5 @@ testpaths = ["tests"]
 addopts = "-q"
 
 [tool.mdformat]
-wrap = 0
+wrap = "no"
 number = false
-

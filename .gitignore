@@ -22,3 +22,4 @@ _site/
 # Copier answers (user may choose to commit it later)
 .copier-answers.yml
 
+pixi.lock

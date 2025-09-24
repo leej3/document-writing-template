@@ -1,4 +1,4 @@
-name: build
+name: repo-ci
 
 on:
   push:
@@ -14,15 +14,14 @@ jobs:
       - name: Install Pixi
         uses: prefix-dev/setup-pixi@v0.8.1
 
+      - name: Install uv (for uvx)
+        uses: astral-sh/setup-uv@v3
+
       - name: Install environment
         run: pixi install
 
       - name: Run pre-commit hooks (gated)
         run: pixi run hooks
 
-      - name: Run tests
+      - name: Run repo tests
         run: pixi run test
-
-      - name: Build site
-        run: pixi run build
-

@@ -1,63 +1,51 @@
-# {{ project_name | default('Document Project') }}
+# Document Writing Template (Copier + Quarto)
 
-Fast-start Quarto document template with sensible defaults, CI, Docker, Pixi env, formatting and tests.
+This repository is a Copier template for building robust Quarto document projects with reproducible environments (Pixi/conda-forge), formatting, linting, CI, and examples.
 
-## Quick Start
+## Use the Template
 
-- Install Pixi: https://pixi.sh
-- Install Copier: `pipx install copier` or `pixi global install copier`
+- Install uv (recommended):
 
-Create a new project from this template:
+  - macOS (Homebrew): `brew install uv`
+  - Script: `curl -LsSf https://astral.sh/uv/install.sh | sh`
 
-```
-copier copy gh:{{ repo_url | default('your-org/document-writing-template') }} ./my-doc
-cd ./my-doc
-pixi install
-pixi run hooks  # installs and runs pre-commit on all files
-pixi run build  # renders the book
-```
-
-## What You Get
-
-- Quarto book with chapter + appendices structure and Chicago Author-Date citations.
-- Auto-formatting and linting for markdown/qmd and Python.
-- Pre-commit hooks that gate CI before tests/build.
-- Pixi-managed environment for consistent, reproducible runs.
-- Dockerfile using Pixi to run anywhere.
-- Minimal tests: formatter behavior and Quarto render smoke test.
-- Optional AI helpers for OpenAI/Anthropic/Ollama/OpenRouter workflows.
-
-## Common Tasks (Pixi)
-
-- `pixi run format` – one-pass formatting (autoformat markdown, mdformat, ruff format).
-- `pixi run hooks` – run all pre-commit hooks (used by CI).
-- `pixi run check` – verify formatting/lint without modifying files.
-- `pixi run test` – run tests quietly.
-- `pixi run build` – render the Quarto book to `_site/`.
-- `pixi run serve` – live preview (Quarto).
-
-## Citations & CSL
-
-This template uses Chicago Author-Date via a hosted CSL for simplicity:
+- Instantiate a project from this template with uvx (non-interactive):
 
 ```
-csl: https://www.zotero.org/styles/chicago-author-date
+uvx copier copy --trust --defaults \
+  -d project_name="My Document" \
+  -d project_slug="my-doc" \
+  -d author_name="Your Name" \
+  -d include_examples=true \
+  -d formats="html,pdf,docx" \
+  -d enable_docker=true \
+  -d enable_ci=true \
+  -d year="2025" \
+  gh:python-ai-solutions/document-writing-template ./my-doc
 ```
 
-Add or replace `references.bib` as needed.
+If Copier extensions are needed (e.g., `jinja2-time`):
 
-## Docs to Quarto
+```
+uvx --with jinja2-time copier copy --trust --defaults gh:python-ai-solutions/document-writing-template ./my-doc
+```
 
-For Google Docs syncing, see the separate `docs2quarto` Quarto extension in this workspace.
-This template does not bundle it; integrate as needed.
+Or instantiate from a local path (when developing this repo):
 
-## AI Helpers
+```
+# From this project root:
+uvx copier copy --trust --defaults \
+  -d project_name="My Document" -d project_slug="my-doc" -d author_name="Your Name" \
+  -d include_examples=true -d formats="html,pdf,docx" -d enable_docker=true -d enable_ci=true -d year="2025" \
+  . ./my-doc
 
-`scripts/ai_generate.py` provides a minimal CLI wrapper supporting `openai`, `anthropic`, `ollama`, and OpenRouter (via OpenAI API).
-Configure via environment variables as described in that file.
+```
 
-## Contributing / Template Development
+## Repo Structure
 
-- Run `pixi run hooks` before committing; CI runs it first and will fail if formatting is needed.
-- Keep tests focused and quiet; prefer `-q` and small fixtures.
+- `template/` – All files copied into new projects (Quarto project, CI, tests, scripts, etc.).
+- Root – Template management: `copier.yml`, repo-level tests/docs.
 
+## Repo-level Tests (uvx + Copier)
+
+See `tests/test_instantiation.py` for an automated instantiation + build smoke test.
