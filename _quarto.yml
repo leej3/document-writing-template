@@ -1,0 +1,37 @@
+project:
+  type: book
+  output-dir: _site
+
+book:
+  title: "{{ project_name }}"
+  author: "{{ author_name }}"
+  date: today
+  chapters:
+    - index.qmd
+{% if include_examples %}
+    - content/01-introduction.md
+    - content/02-methodology.md
+    - content/03-results.md
+    - content/04-conclusion.md
+    - references.qmd
+  appendices:
+    - content/appendices/appendices.md
+    - content/appendices/data-sources.md
+    - content/appendices/statistical-methods.md
+{% endif %}
+  bibliography: references.bib
+  csl: https://www.zotero.org/styles/chicago-author-date
+
+format:
+  html:
+    theme: cosmo
+    toc: true
+{% if 'pdf' in formats %}
+  pdf: default
+{% endif %}
+{% if 'docx' in formats %}
+  docx: default
+{% endif %}
+
+filters: []
+

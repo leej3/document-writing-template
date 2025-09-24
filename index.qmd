@@ -1,0 +1,16 @@
+---
+title: "{{ project_name }}"
+author: "{{ author_name }}"
+format:
+  html: default
+  pdf: default
+  docx: default
+---
+
+# Overview
+
+This is the starting point for your document.
+It demonstrates Quarto book structure, references, and appendices.
+
+See the example chapters for cross-references, figures, and citations like [@doe2020].
+

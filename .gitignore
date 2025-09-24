@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+
+# Pixi
+.pixi/
+pixi.lock
+
+# Quarto
+_site/
+.quarto/
+
+# OS
+.DS_Store
+
+# Editor
+.vscode/
+.idea/
+.env
+
+# Copier answers (user may choose to commit it later)
+.copier-answers.yml
+

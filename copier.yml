@@ -1,0 +1,58 @@
+_answers_file: .copier-answers.yml
+_message_after_copy: |
+  Project {{ project_name }} created!
+  Next steps:
+    cd {{ _dest_path }}
+    pixi install
+    pixi run hooks
+    pixi run build
+
+project_name:
+  type: str
+  help: Project display name
+  default: "Document Project"
+
+project_slug:
+  type: str
+  help: Directory-friendly slug (kebab-case)
+  default: "{{ project_name|lower|replace(' ', '-') }}"
+
+author_name:
+  type: str
+  help: Author name
+  default: "{{ git_user_name or 'Your Name' }}"
+
+license:
+  type: str
+  help: License identifier
+  default: "MIT"
+
+repo_url:
+  type: str
+  help: Repository URL (optional)
+  default: ""
+
+include_examples:
+  type: bool
+  help: Include example chapters/appendices
+  default: true
+
+formats:
+  type: str
+  help: Output formats (comma-separated: html,pdf,docx)
+  default: "html,pdf,docx"
+
+enable_docker:
+  type: bool
+  help: Include Dockerfile
+  default: true
+
+enable_ci:
+  type: bool
+  help: Include GitHub Actions CI
+  default: true
+
+year:
+  type: str
+  help: Copyright year for LICENSE
+  default: "2025"

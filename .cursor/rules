@@ -1,0 +1,10 @@
+You are assisting with a Quarto book template project.
+
+Use these rules when proposing changes:
+- Prefer Pixi tasks: format, hooks, check, test, build, serve.
+- Keep markdown one sentence per line; avoid wrapping.
+- Run autoformat script before mdformat for harmony.
+- Keep CI order: hooks -> tests -> build.
+- Avoid creating tasks named like existing binaries (e.g., pre-commit).
+- Keep guidance and diffs concise.
+
